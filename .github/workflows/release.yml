@@ -1,8 +1,8 @@
 name: Automated Release
-  on:
-    push:
-      tags:
-        - 'v.*'
+on:
+  push:
+    tags:
+      - 'v.*'
 permissions:
   contents: write
 jobs:
@@ -10,6 +10,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Publish GitHub Release
-      uses: softprops/action-gh-release@v2
-      with:
-        generate_release_notes: true
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
