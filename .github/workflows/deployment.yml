@@ -26,7 +26,7 @@ jobs:
             echo "Expected a version such as v.1.0.0; got : $RELEASE_VERSION"
             exit 1
           fi
-          REPO_ID =" $(printf '%s' "${GITHUB_REPOSITORY,,}" | sha256sum | cut -c1 -12)"
+          REPO_ID=" $(printf '%s' "${GITHUB_REPOSITORY,,}" | sha256sum | cut -c1 -12)"
           echo "VERSION=$RELEASE_VERSION" >> "$GITHUB_ENV"
           echo "IMAGE=localhost/sccm4910-$REPO_ID:$RELEASE_VERSION" >> "$GITHUB_ENV"
       - name: Create source archive
