@@ -2,6 +2,7 @@ __pycache__/
 *.pyc
 .env
 keep-demo.log
-keep-demo.log
 .venv/
-.pytest_cashe/
+.pytest_cache/
+.Rhistory
+.idea/
