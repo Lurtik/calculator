@@ -6,6 +6,7 @@ file handling are supplied; write your own processing logic and tests.
 
 from calculator import add, subtract, multiply, divide
 
+operations = {'add' : add, 'subtract' : subtract, 'multiply' : multiply, 'divide': divide}
 
 def process_calculation(operation, a_text, b_text):
     """Return (status, result, error_code) for one calculation.
@@ -18,4 +19,11 @@ def process_calculation(operation, a_text, b_text):
     Check errors in order: UNKNOWN_OPERATION, INVALID_NUMBER, DIVISION_BY_ZERO.
     See the brief for the full contract. You may add small helper functions.
     """
-    raise NotImplementedError("Complete process_calculation for the coursework")
+
+    operation, a_text, b_text = operation.strip(), float(a_text.strip()), float(b_text.strip())
+
+    calling_func = operations[operation]
+
+    result = calling_func(a_text, b_text)
+
+    return "OK", result, ""
