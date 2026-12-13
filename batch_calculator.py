@@ -22,6 +22,9 @@ def process_calculation(operation, a_text, b_text):
 
     operation, a_text, b_text = operation.strip(), float(a_text.strip()), float(b_text.strip())
 
+    if operation not in operations:
+        return "ERROR", "", "UNKNOWN_OPERATION"
+    
     calling_func = operations[operation]
 
     result = calling_func(a_text, b_text)

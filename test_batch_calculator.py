@@ -6,3 +6,10 @@ def test_add_returns_ok_and_sum():
     assert status == "OK"
     assert result == 13
     assert error_code == ""
+
+def test_unknown_operation():
+    status, result, error_code = process_calculation("car", "10", "3")
+
+    assert status == "ERROR"
+    assert result == ""
+    assert error_code == "UNKNOWN_OPERATION"
