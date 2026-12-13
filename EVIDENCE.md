@@ -26,13 +26,13 @@ submit the final CI run as a separate PDF or screenshot.
 Plan this before fixing the chosen missing requirement or defect. An initially
 missing feature is acceptable; retain the test in the final suite.
 
-- Requirement and retained test: [R number, test file/function]
-- Expected result and actual failure: [your explanation]
-- Before/fix commits: [hashes]
-- Failing/passing local runs: [commands, outcomes and saved log paths]
-- Failing/passing CI runs: [URLs, matching commit hashes and saved files in evidence/]
-- CI diagnosis: [event, runner, job, failed step and useful log message]
-- Cause and implementation fix: [explain what changed and why]
+- Requirement and retained test: R1 (successful calculations), test_batch_calculator.py::test_add_returns_ok_and_sum
+- Expected result and actual failure: expected ("OK", 13, "") for add "10" "3"; actual NotImplementedError: Complete process_calculation for the coursework
+- Before/fix commits: before 7585e09e46fa4fe46f6c30242225d94a70be431c, fix 6ca351fd3ada94717b19dbc2b372e7f468fb32a7
+- Failing/passing local runs: python3 -m pytest -v; failing (1 failed, 5 passed) saved in evidence/local-before.txt; passing (6 passed) saved in evidence/local-after.txt
+- Failing/passing CI runs: failing https://github.com/Lurtik/calculator/actions/runs/49033782399 (commit 7585e09), passing https://github.com/Lurtik/calculator/actions/runs/49136210303 (commit 6ca351f); saved in evidence/ci-before.pdf, ci-before-job.pdf, ci-before.txt, ci-after.pdf, ci-after-job.pdf, ci-after.txt
+- CI diagnosis: event push; runner GitHub-hosted ubuntu-latest; job tests; failed step "Run the tests" (./check.sh); useful message NotImplementedError ... Process completed with exit code 1
+- Cause and implementation fix: The test failed because process_calculation() only contained raise NotImplementedError, so it could not do  any calculations. I removed the exception and added calculation logic by removing whitespaces, converting the operands to numbers, finding the correct operation using dictionary and returning result with OK status
 
 ## 3. Repeatable checks and local hook
 
