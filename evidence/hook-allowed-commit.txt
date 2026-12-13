@@ -1,0 +1,20 @@
+=== Calculator quality gate ===
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- /opt/python-venv/sccm-4910/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/vildanov/h-drive/calculator
+configfile: pyproject.toml
+collecting ... collected 7 items
+
+test_batch_calculator.py::test_add_returns_ok_and_sum PASSED             [ 14%]
+test_batch_calculator.py::test_unknown_operation PASSED                  [ 28%]
+test_calculator.py::test_add PASSED                                      [ 42%]
+test_calculator.py::test_divide PASSED                                   [ 57%]
+test_calculator.py::test_subtract PASSED                                 [ 71%]
+test_calculator.py::test_multiply PASSED                                 [ 85%]
+test_calculator.py::test_divide_uneven PASSED                            [100%]
+
+============================== 7 passed in 0.12s ===============================
+QUALITY GATE PASSED
+[feature/batch-calculator 99b67d5] Hadle uknown operation
+ 2 files changed, 10 insertions(+)

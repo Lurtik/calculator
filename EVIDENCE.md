@@ -36,11 +36,11 @@ missing feature is acceptable; retain the test in the final suite.
 
 ## 3. Repeatable checks and local hook
 
-- Common check script: [path and invocation used locally and in CI]
-- Prerequisites and hook installation: [commands or README reference]
-- Blocked commit attempt: [short transcript, base commit and working-tree state]
-- Permitted commit after the fix: [short transcript and resulting hash]
-- Hook limitations and independent CI checks: [your explanation]
+- Common check script: check.sh in the repository root; invoked as ./check.sh locally and in CI (step "Run the tests" in .github/workflows/ci.yml)
+- Prerequisites and hook installation: Python 3.12 and pytest (pip install -r requirements-dev.txt); hook enabled with chmod +x hooks/pre-commit and git config core.hooksPath hooks (full instructions in README.md)
+- Blocked commit attempt: base commit ab015156a886779805bf9fd790772fedeefd5d59; test_unknown_operation was failing (KeyError: 'car'), staged change test_batch_calculator.py; no new commit created; saved in evidence/hook-blocked-base.txt, hook-blocked-status.txt, hook-blocked-commit.txt
+- Permitted commit after the fix: tests passed (7 passed), new commit 99b67d51e719721c82dfb206076fc8d9d79775ad; saved in evidence/hook-allowed-commit.txt and hook-allowed-hash.txt
+- Hook limitations and independent CI checks: hook checks tests before committing, so errors are found. A developer can use git commit --no-verify to skip the hook. CI runs automatically on GitHub after every push, independently of local hooks
 
 The hook may use the same failure case as section 2 or another case. A blocked
 commit attempt has no new commit hash; identify its base commit and changes.
