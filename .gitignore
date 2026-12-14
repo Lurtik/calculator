@@ -6,3 +6,6 @@ keep-demo.log
 .pytest_cache/
 .Rhistory
 .idea/
+results.csv
+mixed-results.csv
+
