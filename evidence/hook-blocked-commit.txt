@@ -1,0 +1,50 @@
+=== Calculator quality gate ===
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- /opt/python-venv/sccm-4910/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/vildanov/h-drive/calculator
+configfile: pyproject.toml
+collecting ... collected 7 items
+
+test_batch_calculator.py::test_add_returns_ok_and_sum PASSED             [ 14%]
+test_batch_calculator.py::test_unknown_operation FAILED                  [ 28%]
+test_calculator.py::test_add PASSED                                      [ 42%]
+test_calculator.py::test_divide PASSED                                   [ 57%]
+test_calculator.py::test_subtract PASSED                                 [ 71%]
+test_calculator.py::test_multiply PASSED                                 [ 85%]
+test_calculator.py::test_divide_uneven PASSED                            [100%]
+
+=================================== FAILURES ===================================
+____________________________ test_unknown_operation ____________________________
+
+    def test_unknown_operation():
+>       status, result, error_code = process_calculation("car", "10", "3")
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_batch_calculator.py:11: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+operation = 'car', a_text = 10.0, b_text = 3.0
+
+    def process_calculation(operation, a_text, b_text):
+        """Return (status, result, error_code) for one calculation.
+    
+        Inputs are strings. Trim whitespace and use the four imported lab functions.
+        Success: ("OK", numeric_result, "").
+        The error_code is empty on success because there is no error to report.
+        Error: ("ERROR", "", error_code).
+    
+        Check errors in order: UNKNOWN_OPERATION, INVALID_NUMBER, DIVISION_BY_ZERO.
+        See the brief for the full contract. You may add small helper functions.
+        """
+    
+        operation, a_text, b_text = operation.strip(), float(a_text.strip()), float(b_text.strip())
+    
+>       calling_func = operations[operation]
+                       ^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'car'
+
+batch_calculator.py:25: KeyError
+=========================== short test summary info ============================
+FAILED test_batch_calculator.py::test_unknown_operation - KeyError: 'car'
+========================= 1 failed, 6 passed in 0.15s ==========================

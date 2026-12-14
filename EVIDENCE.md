@@ -1,0 +1,72 @@
+# Coursework evidence
+
+Use these headings to organise your own results and explanations. Replace
+bracketed prompts and remove unused prompts. Supplied headings are permitted
+reuse; the evidence and explanation must be your own. Refer to short saved
+logs rather than pasting entire CI logs.
+
+Staff will not open your private GitHub repository. Save PR pages and CI
+runs as PDFs or screenshots, with short log excerpts, in `evidence/` and
+give their paths below alongside the URLs.
+
+Complete and commit this file with your other documentation before the final
+release checks. Record the final release hash, CI run and fresh-checkout outcome
+in the separately submitted `SUBMISSION.txt`, outside the repository, and
+submit the final CI run as a separate PDF or screenshot.
+
+## 1. Starting point and Git review
+
+- Starting commit: 85bd41ef35847a83fd5645e56cd1e677dedec3c6
+- Reused lab files, tests and examples: From my lab work: calculator.py, test_calculator.py, check.sh, requirements-dev.txt, pyproject.toml and ./github/workflows/ci.yml. From the supplied student pack: batch_runner.py, batch_calculator.py, Evidence.md
+- Feature branch and PR: feature/batch-calculator
+- Self-review: [what you checked in the diff and the outcome]
+
+## 2. Test failure, diagnosis and fix
+
+Plan this before fixing the chosen missing requirement or defect. An initially
+missing feature is acceptable; retain the test in the final suite.
+
+- Requirement and retained test: R1 (successful calculations), test_batch_calculator.py::test_add_returns_ok_and_sum
+- Expected result and actual failure: expected ("OK", 13, "") for add "10" "3"; actual NotImplementedError: Complete process_calculation for the coursework
+- Before/fix commits: before 7585e09e46fa4fe46f6c30242225d94a70be431c, fix 6ca351fd3ada94717b19dbc2b372e7f468fb32a7
+- Failing/passing local runs: python3 -m pytest -v; failing (1 failed, 5 passed) saved in evidence/local-before.txt; passing (6 passed) saved in evidence/local-after.txt
+- Failing/passing CI runs: failing https://github.com/Lurtik/calculator/actions/runs/49033782399 (commit 7585e09), passing https://github.com/Lurtik/calculator/actions/runs/49136210303 (commit 6ca351f); saved in evidence/ci-before.pdf, ci-before-job.pdf, ci-before.txt, ci-after.pdf, ci-after-job.pdf, ci-after.txt
+- CI diagnosis: event push; runner GitHub-hosted ubuntu-latest; job tests; failed step "Run the tests" (./check.sh); useful message NotImplementedError ... Process completed with exit code 1
+- Cause and implementation fix: The test failed because process_calculation() only contained raise NotImplementedError, so it could not do  any calculations. I removed the exception and added calculation logic by removing whitespaces, converting the operands to numbers, finding the correct operation using dictionary and returning result with OK status
+
+## 3. Repeatable checks and local hook
+
+- Common check script: check.sh in the repository root; invoked as ./check.sh locally and in CI (step "Run the tests" in .github/workflows/ci.yml)
+- Prerequisites and hook installation: Python 3.12 and pytest (pip install -r requirements-dev.txt); hook enabled with chmod +x hooks/pre-commit and git config core.hooksPath hooks (full instructions in README.md)
+- Blocked commit attempt: base commit ab015156a886779805bf9fd790772fedeefd5d59; test_unknown_operation was failing (KeyError: 'car'), staged change test_batch_calculator.py; no new commit created; saved in evidence/hook-blocked-base.txt, hook-blocked-status.txt, hook-blocked-commit.txt
+- Permitted commit after the fix: tests passed (7 passed), new commit 99b67d51e719721c82dfb206076fc8d9d79775ad; saved in evidence/hook-allowed-commit.txt and hook-allowed-hash.txt
+- Hook limitations and independent CI checks: hook checks tests before committing, so errors are found. A developer can use git commit --no-verify to skip the hook. CI runs automatically on GitHub after every push, independently of local hooks
+
+The hook may use the same failure case as section 2 or another case. A blocked
+commit attempt has no new commit hash; identify its base commit and changes.
+
+## 4. Native and container batch runs
+
+- Native normal/mixed runs: [commands and saved output/diagnostic paths]
+- Container build/run commands and image tag: [README reference or commands]
+- Input/output transfer: [how files enter and leave the container]
+- Mixed-run interpretation: [summary, one error and later successful records]
+- Python version and Docker environment: [what you used]
+
+## 5. Container checks in CI during development
+
+- Checked-out source commit and CI run: [hash, URL and saved file in evidence/]
+- Test gate, image build and smoke-test outcomes: [steps and results]
+- Smoke fixture and expected-output check: [paths and what is asserted]
+- Failure handling: [why failed tests stop the build and wrong output fails CI]
+
+## 6. Reproduction notes
+
+- Checkout tested during development: [commit]
+- Documented setup and commands tried: [README reference]
+- Outcome and any limitations: [your results]
+
+The final fresh checkout must test the declared release commit. Record its
+outcome in `SUBMISSION.txt` after the documentation is committed, CI passes
+and the final commit is tagged. Do not create another commit just to insert
+that commit's own hash or CI-run URL into this file.
