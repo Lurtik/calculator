@@ -13,3 +13,11 @@ def test_unknown_operation():
     assert status == "ERROR"
     assert result == ""
     assert error_code == "UNKNOWN_OPERATION"
+
+def test_invalid_number():
+    status, result, error_code = process_calculation("add", "zero", "3")
+
+    assert status == "ERROR"
+    assert result == ""
+    assert error_code == "INVALID_NUMBER"
+

@@ -20,13 +20,21 @@ def process_calculation(operation, a_text, b_text):
     See the brief for the full contract. You may add small helper functions.
     """
 
-    operation, a_text, b_text = operation.strip(), float(a_text.strip()), float(b_text.strip())
+    a_text, b_text = a_text.strip(), b_text.strip()
+
+    operation = operation.strip()
 
     if operation not in operations:
         return "ERROR", "", "UNKNOWN_OPERATION"
+
+    try:
+        a = float(a_text)
+        b = float(b_text)
+    except ValueError:
+        return "ERROR", "", "INVALID_NUMBER"
     
     calling_func = operations[operation]
 
-    result = calling_func(a_text, b_text)
+    result = calling_func(a, b)
 
     return "OK", result, ""
