@@ -32,8 +32,13 @@ def process_calculation(operation, a_text, b_text):
         b = float(b_text)
     except ValueError:
         return "ERROR", "", "INVALID_NUMBER"
+
+    if operation == "divide" and b == 0:
+        return "ERROR", "", "DIVISION_BY_ZERO"
     
     calling_func = operations[operation]
+
+    
 
     result = calling_func(a, b)
 

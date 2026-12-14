@@ -21,3 +21,9 @@ def test_invalid_number():
     assert result == ""
     assert error_code == "INVALID_NUMBER"
 
+def test_division_by_zero():
+    status, result, error_code = process_calculation("divide", "5", "0")
+
+    assert status == "ERROR"
+    assert result == ""
+    assert error_code == "DIVISION_BY_ZERO"
