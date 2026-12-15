@@ -1,0 +1,2 @@
+Difference in row 2, field 'result'
+exit code: 1
