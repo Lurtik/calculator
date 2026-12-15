@@ -1,0 +1,7 @@
+0s
+Run mkdir -p out
+Record 3: DIVISION_BY_ZERO
+Processed 5 records: 4 succeeded, 1 failed.
+0s
+Run python smoke/compare.py out/smoke-results.csv smoke/expected.csv
+All rows match!
