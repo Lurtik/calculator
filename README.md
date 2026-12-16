@@ -2,7 +2,7 @@
 ## Description
 The programme is a calculator that reads a CSV file in order to calculate each row and write the result to an output CSV file. The programme writes to the output file only if the operation is known; if the operation is unknown, it logs an error and continues to calculate the subsequent rows. The repository also contains tests, a pre-commit hook, CI, a Docker image and a smoke test
 ## Acceptance criteria
-The programme supports four operations addition, subtraction, multiplication and division. If there's division by zero, the programme writes the error code DIVISION_BY_ZERO. If unknown operation, the programme writes the error code UNKNOWN_OPERATION. If number isn't valid, the programme writes the error code INVALID_NUMBER. If there are spaces in the values, the programme trims them off and continues to run. A bad row gets the status ERROR and one of these codes "UNKNOWN_OPERATION", "DIVISION_BY_ZERO", "INVALID_NUMBER", and the programme continues with the next rows. The output file contains row,status,result,error_code. ./check.sh runs the tes and prints QUALITY GATE PASSED if all tests pass. CI runs the same check and shows a green check if everything passes.
+The programme supports four operations addition, subtraction, multiplication and division. If there's division by zero, the programme writes the error code DIVISION_BY_ZERO. If unknown operation, the programme writes the error code UNKNOWN_OPERATION. If number isn't valid, the programme writes the error code INVALID_NUMBER. If there are spaces in the values, the programme trims them off and continues to run. A bad row gets the status ERROR and one of these codes "UNKNOWN_OPERATION", "DIVISION_BY_ZERO", "INVALID_NUMBER", and the programme continues with the next rows. The output file contains row,status,result,error_code. ./check.sh runs the tests and prints QUALITY GATE PASSED if all tests pass. CI runs the same check and shows a green check if everything passes.
 ## Requirements
 Python 3.12.3
 pytest 9.1.1
@@ -20,8 +20,8 @@ python batch_runner.py data/mixed.csv mixed-results.csv
 docker build -t calculator:local .
 ## Release notes
 Added 11 new tests for batch processing
-Added  batch processing of calculations from csv file
-Added pro-commit hook that runs check.sh before each commit
+Added batch processing of calculations from csv file
+Added pre-commit hook that runs check.sh before each commit
 Added a github action ci.yml workflow 
 Added a Docker image based on python 3.12
 Added a smoke check that compares output with smoke/expected.csv
