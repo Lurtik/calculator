@@ -21,3 +21,11 @@ jobs:
         run: python -m pip install -r requirements-dev.txt
       - name: Run the tests
         run: ./check.sh
+      - name: Build image
+        run: docker build -t calculator:ci .
+      - name: Run smoke batch
+        run: |
+          mkdir -p out
+          docker run --rm -v "$PWD/smoke:/app/smoke:ro" -v "$PWD/out:/app/out" calculator:ci python batch_runner.py smoke/input.csv out/smoke-results.csv
+      - name: Compare results
+        run: python smoke/compare.py out/smoke-results.csv smoke/expected.csv
