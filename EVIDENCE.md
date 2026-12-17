@@ -6,12 +6,12 @@ reuse; the evidence and explanation must be your own. Refer to short saved
 logs rather than pasting entire CI logs.
 
 Staff will not open your private GitHub repository. Save PR pages and CI
-runs as PDFs or screenshots, with short log excerpts, in `evidence/` and
+runs as PDFs or screenshots, with short log excerpts, in "evidence/" and
 give their paths below alongside the URLs.
 
 Complete and commit this file with your other documentation before the final
 release checks. Record the final release hash, CI run and fresh-checkout outcome
-in the separately submitted `SUBMISSION.txt`, outside the repository, and
+in the separately submitted "SUBMISSION.txt", outside the repository, and
 submit the final CI run as a separate PDF or screenshot.
 
 ## 1. Starting point and Git review
@@ -20,6 +20,9 @@ submit the final CI run as a separate PDF or screenshot.
 - Reused lab files, tests and examples: From my lab work: calculator.py, test_calculator.py, check.sh, requirements-dev.txt, pyproject.toml and ./github/workflows/ci.yml. From the supplied student pack: batch_runner.py, batch_calculator.py, Evidence.md
 - Feature branch and PR: feature/batch-calculator; PR #7 https://github.com/Lurtik/calculator/pull/7; saved page in evidence/pr-review.pdf; PR #8 https://github.com/Lurtik/calculator/pull/8; saved in evidence/pr-5-review.pdf
 - Self-review: Before merging I checked the "File Changes" file and added a comment to the ci.yml file about changing python version from 3.13 to 3.12 to avoid any potential issues. I have checked all the validation in the process_calculation function to ensure that it tests everything needed. I've noticed that variable names "a_text" and "b_text" will not be longer valid when changed to float, so after conversion I changed the names to "a" and "b"
+- PR #9: https://github.com/Lurtik/calculator/pull/9 . Evidence: evidence/pr-final-review.pdf.
+  I submitted my review before merging, so the review is visible on the page.
+- PR #10: it adds the PDF of the PR #9 page. It was needed because the main branch is protected and changes must go through a pull request.
 
 ## 2. Test failure, diagnosis and fix
 
@@ -66,6 +69,16 @@ commit attempt has no new commit hash; identify its base commit and changes.
 - Outcome and any limitations: [your results]
 
 The final fresh checkout must test the declared release commit. Record its
-outcome in `SUBMISSION.txt` after the documentation is committed, CI passes
+outcome in "SUBMISSION.txt" after the documentation is committed, CI passes
 and the final commit is tagged. Do not create another commit just to insert
 that commit's own hash or CI-run URL into this file.
+
+Clean clone of https://github.com/Lurtik/calculator.git, commit 9948360494bebbc45dd289d1cef142d26813d6d5.
+Folder: ~/h-drive/clean-check/calculator.
+
+- Tests: 16 passed and QUALITY GATE PASSED. Evidence: evidence/clean-clone-tests.txt
+- Batch: normal.csv 6 succeeded, 0 failed, mixed.csv [4 succeeded, 4 failed. Evidence: evidence/clean-clone-batch.txt
+- Docker: image built and the container run on the smoke input: 4 succeeded, 1 failed . Evidence: evidence/clean-clone-docker.txt
+- Smoke check: All rows match! Evidence: evidence/clean-clone-smoke.txt
+
+Finding: python -m pip does not work in the lab virtual environment because pytest is already installed there. I fixed it in README by adding a note that the pip step is only needed on other machines.
