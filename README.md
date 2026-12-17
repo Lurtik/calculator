@@ -32,3 +32,52 @@ I used an AI assistant Claude to explain concepts and help with errors
 I wrote all the code, tests, scripts, hook, Dockerfile, workflow, README and reflection
 The AI did not write the assessed code
 I used a translator for English text
+
+## Setup and commands
+
+### Setup
+On the lab machine pytest is already installed in the virtual environment, so the pip step is only needed on other machines.
+
+```
+source /opt/python-venv/sccm-4910/bin/activate
+python -m pip install -r requirements-dev.txt
+```
+
+### Run the tests
+
+```
+./check.sh
+```
+
+### Enable the pre-commit hook
+
+```
+chmod +x hooks/pre-commit
+git config core.hooksPath hooks
+```
+
+### Run a batch
+
+```
+python batch_runner.py data/normal.csv results.csv
+python batch_runner.py data/mixed.csv mixed-results.csv
+```
+
+### Build the Docker image
+
+```
+docker build -t calculator:local .
+```
+
+### Run in the container
+
+```
+mkdir -p out
+docker run --rm -v "$PWD/smoke:/app/smoke:ro,Z" -v "$PWD/out:/app/out:Z" calculator:local python batch_runner.py smoke/input.csv out/smoke-results.csv
+```
+
+### Smoke check
+
+```
+python smoke/compare.py out/smoke-results.csv smoke/expected.csv
+```
