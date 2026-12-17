@@ -1,0 +1,27 @@
+=== Calculator quality gate ===
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- /opt/python-venv/sccm-4910/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/vildanov/h-drive/clean-check/calculator
+configfile: pyproject.toml
+collecting ... collected 16 items
+
+test_batch_calculator.py::test_add_returns_ok_and_sum PASSED             [  6%]
+test_batch_calculator.py::test_unknown_operation PASSED                  [ 12%]
+test_batch_calculator.py::test_invalid_number PASSED                     [ 18%]
+test_batch_calculator.py::test_division_by_zero PASSED                   [ 25%]
+test_batch_calculator.py::test_subtract_returns_ok_and_result PASSED     [ 31%]
+test_batch_calculator.py::test_multiply_returns_ok_and_result PASSED     [ 37%]
+test_batch_calculator.py::test_divide_returns_ok_and_result PASSED       [ 43%]
+test_batch_calculator.py::test_add_negative_num_returns_ok_and_sum PASSED [ 50%]
+test_batch_calculator.py::test_add_whitespaces_returns_ok_and_sum PASSED [ 56%]
+test_batch_calculator.py::test_add_decimals_returns_ok_and_sum PASSED    [ 62%]
+test_batch_calculator.py::test_unknown_operation_and_invalid_number PASSED [ 68%]
+test_calculator.py::test_add PASSED                                      [ 75%]
+test_calculator.py::test_divide PASSED                                   [ 81%]
+test_calculator.py::test_subtract PASSED                                 [ 87%]
+test_calculator.py::test_multiply PASSED                                 [ 93%]
+test_calculator.py::test_divide_uneven PASSED                            [100%]
+
+============================== 16 passed in 0.22s ==============================
+QUALITY GATE PASSED
