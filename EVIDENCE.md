@@ -18,7 +18,7 @@ submit the final CI run as a separate PDF or screenshot.
 
 - Starting commit: 85bd41ef35847a83fd5645e56cd1e677dedec3c6
 - Reused lab files, tests and examples: From my lab work: calculator.py, test_calculator.py, check.sh, requirements-dev.txt, pyproject.toml and ./github/workflows/ci.yml. From the supplied student pack: batch_runner.py, batch_calculator.py, Evidence.md
-- Feature branch and PR: feature/batch-calculator; PR #7 https://github.com/Lurtik/calculator/pull/7; saved page in evidence/pr-review.pdf
+- Feature branch and PR: feature/batch-calculator; PR #7 https://github.com/Lurtik/calculator/pull/7; saved page in evidence/pr-review.pdf; PR #8 https://github.com/Lurtik/calculator/pull/8; saved in evidence/pr-5-review.pdf
 - Self-review: Before merging I checked the "File Changes" file and added a comment to the ci.yml file about changing python version from 3.13 to 3.12 to avoid any potential issues. I have checked all the validation in the process_calculation function to ensure that it tests everything needed. I've noticed that variable names "a_text" and "b_text" will not be longer valid when changed to float, so after conversion I changed the names to "a" and "b"
 
 ## 2. Test failure, diagnosis and fix
